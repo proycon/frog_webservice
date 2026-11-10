@@ -32,7 +32,7 @@ ENV HOME=/var/webservice
 WORKDIR /var/webservice
 
 # Install the service itself and cleanup unneeded sources afterwards, also add foliatools for visualisation
-RUN cd /var/webservice && GLOBAL_ENV=1 make install-dependencies && chown 1000:1000 /var/webservice && rm -rf /var/webservice/local.env /root/.cache /root/.cargo && apk del cargo
+RUN cd /var/webservice && GLOBAL_ENV=1 make install-dependencies && chown 1000:1000 /var/webservice /var/webservice/.cache && rm -rf /var/webservice/local.env /var/webservice/.cache/pip /root/.cache /root/.cargo apk del cargo
 
 VOLUME ["/data"]
 EXPOSE 8080
