@@ -23,7 +23,7 @@ ENV CLAM_EXTRA=""
 
 # Install all global dependencies, we take Frog from Alpine's repos as well
 RUN apk update && apk add make cargo git envsubst curl ca-certificates nginx python3 py3-pip py3-lxml py3-requests py3-wheel zip frog
-RUN cargo install --root /usr --git https://codeberg.org/proycon/clam --branch clam-4.0
+RUN adduser -D -u 1000 user && cargo install --root /usr --git https://codeberg.org/proycon/clam --branch clam-4.0
 
 # Temporarily add the sources of this webservice
 COPY . /var/webservice
@@ -36,5 +36,8 @@ RUN cd /var/webservice && GLOBAL_ENV=1 make install-dependencies && chown 1000:1
 
 VOLUME ["/data"]
 EXPOSE 8080
+
+#UID 1000
+USER user
 
 ENTRYPOINT ["./entrypoint.sh"]
