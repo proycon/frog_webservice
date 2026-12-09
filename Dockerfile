@@ -1,4 +1,4 @@
-FROM alpine:latest
+FROM alpine:3.25
 LABEL org.opencontainers.image.authors="Maarten van Gompel <proycon@anaproy.nl>"
 LABEL description="Frog - A Tagger-Lemmatizer-Morphological-Analyzer-Dependency-Parser for Dutch, container image with webservice/webapp"
 
@@ -23,7 +23,7 @@ ENV CLAM_EXTRA=""
 
 # Install all global dependencies, we take Frog from Alpine's repos as well
 RUN apk update && apk add make cargo git envsubst curl ca-certificates nginx python3 py3-pip py3-lxml py3-requests py3-wheel zip frog
-RUN adduser -D -u 1000 user && cargo install --root /usr --git https://codeberg.org/proycon/clam --branch clam-4.0
+RUN adduser -D -u 1000 user && cargo install --root /usr clam-server
 
 # Temporarily add the sources of this webservice
 COPY . /var/webservice
